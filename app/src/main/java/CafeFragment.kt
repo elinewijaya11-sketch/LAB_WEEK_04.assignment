@@ -11,15 +11,10 @@ import com.google.android.material.tabs.TabLayoutMediator
 
 class CafeFragment : Fragment() {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate layout fragment_cafe.xml
         return inflater.inflate(R.layout.fragment_cafe, container, false)
     }
 
@@ -33,7 +28,8 @@ class CafeFragment : Fragment() {
         viewPager.adapter = adapter
 
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
-            tab.text = resources.getString(TABS_FIXED[position])
+            val (titleRes, _) = TABS_FIXED[position]
+            tab.text = getString(titleRes)
         }.attach()
     }
 }

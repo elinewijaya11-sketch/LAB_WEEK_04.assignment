@@ -5,11 +5,11 @@ import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
 import androidx.viewpager2.adapter.FragmentStateAdapter
 
-// List tab yang akan ditampilkan
+// Title & description dari strings.xml
 val TABS_FIXED = listOf(
-    R.string.starbucks_title,
-    R.string.janjijiwa_title,
-    R.string.kopikenangan_title,
+    R.string.starbucks_title to R.string.starbucks_desc,
+    R.string.janjijiwa_title to R.string.janjijiwa_desc,
+    R.string.kopikenangan_title to R.string.kopikenangan_desc,
 )
 
 class CafeAdapter(
@@ -17,12 +17,11 @@ class CafeAdapter(
     lifecycle: Lifecycle
 ) : FragmentStateAdapter(fragmentManager, lifecycle) {
 
-    override fun getItemCount(): Int {
-        return TABS_FIXED.size
-    }
+    override fun getItemCount(): Int = TABS_FIXED.size
 
     override fun createFragment(position: Int): Fragment {
-        // Panggil fragment detail sesuai posisi tab
-        return CafeDetailFragment.newInstance(position)
+        val (titleRes, descRes) = TABS_FIXED[position]
+        val content = "${fragmentManager.context.getString(titleRes)}\n\n${fragmentManager.context.getString(descRes)}"
+        return CafeDetailFragment.newInstance(content)
     }
 }
